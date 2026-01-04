@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Services Portal</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .main-wrapper {
+      min-height: 100%;
+      width: 100%;
+    }
+    
+    .preference-card {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    
+    .preference-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+    
+    .preference-card:focus {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+    
+    .preference-card.selected {
+      border-width: 3px;
+    }
+    
+    .icon-container {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="main-wrapper overflow-auto">
+   <main class="px-4 py-12 sm:px-6 lg:px-8 max-w-5xl mx-auto"><!-- Header Section -->
+    <header class="text-center mb-12">
+     <div style="display: flex; justify-content: flex-end; margin-bottom: 1.5rem;">
+      <div style="position: relative;"><button id="welcomeLanguageButton" onclick="toggleWelcomeLanguageMenu()" style="background: #ffffff; color: #1e293b; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 2px solid #2563eb; cursor: pointer; font-size: 1rem; font-weight: 600; transition: opacity 0.2s; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'" aria-haspopup="true" aria-expanded="false"> 🌐 <span id="welcomeCurrentLanguage">English</span>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" />
+        </svg></button>
+       <div id="welcomeLanguageMenu" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 0.5rem; background: #ffffff; border: 2px solid #2563eb; border-radius: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); min-width: 200px; max-height: 400px; overflow-y: auto; z-index: 1000;"><button onclick="selectWelcomeLanguage('English')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇬🇧 English</button> <button onclick="selectWelcomeLanguage('हिन्दी')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 हिन्दी (Hindi)</button> <button onclick="selectWelcomeLanguage('বাংলা')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 বাংলা (Bengali)</button> <button onclick="selectWelcomeLanguage('తెలుగు')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 తెలుగు (Telugu)</button> <button onclick="selectWelcomeLanguage('मराठी')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 मराठी (Marathi)</button> <button onclick="selectWelcomeLanguage('தமிழ்')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 தமிழ் (Tamil)</button> <button onclick="selectWelcomeLanguage('ગુજરાતી')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 ગુજરાતી (Gujarati)</button> <button onclick="selectWelcomeLanguage('ಕನ್ನಡ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 ಕನ್ನಡ (Kannada)</button> <button onclick="selectWelcomeLanguage('മലയാളം')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 മലയാളം (Malayalam)</button> <button onclick="selectWelcomeLanguage('ਪੰਜਾਬੀ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</button> <button onclick="selectWelcomeLanguage('ଓଡ଼ିଆ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 ଓଡ଼ିଆ (Odia)</button> <button onclick="selectWelcomeLanguage('অসমীয়া')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid #e2e8f0;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 অসমীয়া (Assamese)</button> <button onclick="selectWelcomeLanguage('اردو')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='transparent'">🇮🇳 اردو (Urdu)</button>
+       </div>
+      </div>
+     </div>
+     <h1 id="welcome-heading" class="text-4xl sm:text-5xl font-bold mb-4" style="color: #1e3a8a;">Welcome to the Citizen Services Portal</h1>
+     <p id="welcome-subtext" class="text-lg sm:text-xl" style="color: #475569;">Everyone uses the web differently. Choose preferences for a comfortable experience.</p>
+    </header><!-- Customize Section -->
+    <section aria-labelledby="customize-heading" class="mb-12">
+     <h2 id="customize-heading" class="text-2xl sm:text-3xl font-semibold mb-8 text-center" style="color: #1e40af;">Customize Your Experience</h2><!-- Preference Cards Grid -->
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Standard View / High Contrast -->
+      <div class="space-y-4"><button class="preference-card w-full p-6 rounded-2xl border-2 text-left" style="background: #ffffff; border-color: #e2e8f0;" data-preference="view" data-value="standard" aria-pressed="true" onclick="selectPreference('view', 'standard', this)">
+        <div class="flex items-center gap-4">
+         <div class="icon-container rounded-full" style="background: #dbeafe;">
+          <svg width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" />
+          </svg>
+         </div><span class="text-xl font-medium" style="color: #1e293b;">Standard View</span>
+        </div></button> <button class="preference-card w-full p-6 rounded-2xl border-2 text-left" style="background: #ffffff; border-color: #e2e8f0;" data-preference="view" data-value="high-contrast" aria-pressed="false" onclick="selectPreference('view', 'high-contrast', this)">
+        <div class="flex items-center gap-4">
+         <div class="icon-container rounded-full" style="background: #dbeafe;">
+          <svg width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2v20" /> <path d="M12 12l8.66-5" />
+          </svg>
+         </div><span class="text-xl font-medium" style="color: #1e293b;">High Contrast View</span>
+        </div></button>
+      </div><!-- Normal Text / Large Text -->
+      <div class="space-y-4"><button class="preference-card w-full p-6 rounded-2xl border-2 text-left" style="background: #ffffff; border-color: #e2e8f0;" data-preference="text-size" data-value="normal" aria-pressed="true" onclick="selectPreference('text-size', 'normal', this)">
+        <div class="flex items-center gap-4">
+         <div class="icon-container rounded-full" style="background: #dbeafe;">
+          <svg width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3" /> <path d="M9 20h6" /> <path d="M12 4v16" />
+          </svg>
+         </div><span class="text-xl font-medium" style="color: #1e293b;">Normal Text</span>
+        </div></button> <button class="preference-card w-full p-6 rounded-2xl border-2 text-left" style="background: #ffffff; border-color: #e2e8f0;" data-preference="text-size" data-value="large" aria-pressed="false" onclick="selectPreference('text-size', 'large', this)">
+        <div class="flex items-center gap-4">
+         <div class="icon-container rounded-full" style="background: #dbeafe;">
+          <svg width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3" /> <path d="M9 20h6" /> <path d="M12 4v16" />
+          </svg>
+         </div><span class="text-xl font-medium" style="color: #1e293b;">Large Text</span>
+        </div></button>
+      </div><!-- Standard Colors / Color-Friendly Mode -->
+      <div class="space-y-4"><button class="preference-card w-full p-6 rounded-2xl border-2 text-left" style="background: #ffffff; border-color: #e2e8f0;" data-preference="colors" data-value="standard" aria-pressed="true" onclick="selectPreference('colors', 'standard', this)">
+        <div class="flex items-center gap-4">
+         <div class="icon-container rounded-full" style="background: #dbeafe;">
+          <svg width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" /> <circle cx="17.5" cy="10.5" r=".5" /> <circle cx="8.5" cy="7.5" r=".5" /> <circle cx="6.5" cy="12.5" r=".5" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+          </svg>
+         </div><span class="text-xl font-medium" style="color: #1e293b;">Standard Colors</span>
+        </div></button> <button class="preference-card w-full p-6 rounded-2xl border-2 text-left" style="background: #ffffff; border-color: #e2e8f0;" data-preference="colors" data-value="color-friendly" aria-pressed="false" onclick="selectPreference('colors', 'color-friendly', this)">
+        <div class="flex items-center gap-4">
+         <div class="icon-container rounded-full" style="background: #dbeafe;">
+          <svg width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /> <circle cx="12" cy="12" r="3" />
+          </svg>
+         </div><span class="text-xl font-medium" style="color: #1e293b;">Color-Friendly Mode</span>
+        </div></button>
+      </div><!-- Text Content / Captions Enabled -->
+      <div class="space-y-4"><button class="preference-card w-full p-6 rounded-2xl border-2 text-left" style="background: #ffffff; border-color: #e2e8f0;" data-preference="captions" data-value="text" aria-pressed="true" onclick="selectPreference('captions', 'text', this)">
+        <div class="flex items-center gap-4">
+         <div class="icon-container rounded-full" style="background: #dbeafe;">
+          <svg width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14 2 14 8 20 8" /> <line x1="16" y1="13" x2="8" y2="13" /> <line x1="16" y1="17" x2="8" y2="17" /> <polyline points="10 9 9 9 8 9" />
+          </svg>
+         </div><span class="text-xl font-medium" style="color: #1e293b;">Text Content</span>
+        </div></button> <button class="preference-card w-full p-6 rounded-2xl border-2 text-left" style="background: #ffffff; border-color: #e2e8f0;" data-preference="captions" data-value="captions" aria-pressed="false" onclick="selectPreference('captions', 'captions', this)">
+        <div class="flex items-center gap-4">
+         <div class="icon-container rounded-full" style="background: #dbeafe;">
+          <svg width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2" ry="2" /> <polyline points="17 2 12 7 7 2" /> <line x1="6" y1="14" x2="10" y2="14" /> <line x1="14" y1="14" x2="18" y2="14" />
+          </svg>
+         </div><span class="text-xl font-medium" style="color: #1e293b;">Captions Enabled</span>
+        </div></button>
+      </div>
+     </div>
+    </section><!-- Continue Button -->
+    <footer class="text-center"><button id="continue-button" class="px-8 py-4 rounded-xl text-xl font-semibold transition-colors mb-3" style="background: #2563eb; color: #ffffff;" onmouseover="this.style.background='#1e40af'" onmouseout="this.style.background='#2563eb'" onclick="continueToPortal()"> Continue to Portal </button>
+     <p id="supporting-text" class="text-sm" style="color: #64748b;">You can change these settings anytime.</p>
+    </footer>
+   </main>
+  </div>
+  <script>
+    const defaultConfig = {
+      welcome_heading: "Welcome to the Citizen Services Portal",
+      welcome_subtext: "Everyone uses the web differently. Choose preferences for a comfortable experience.",
+      section_heading: "Customize Your Experience",
+      button_text: "Continue to Portal",
+      supporting_text: "You can change these settings anytime.",
+      background_color: "#f8fafc",
+      primary_color: "#2563eb",
+      primary_hover_color: "#1e40af",
+      text_color: "#1e293b",
+      heading_color: "#1e3a8a"
+    };
+
+    const preferences = {
+      view: 'standard',
+      'text-size': 'normal',
+      colors: 'standard',
+      captions: 'text'
+    };
+
+    function selectPreference(category, value, button) {
+      preferences[category] = value;
+      
+      const buttons = document.querySelectorAll(`[data-preference="${category}"]`);
+      buttons.forEach(btn => {
+        btn.classList.remove('selected');
+        btn.style.borderColor = '#e2e8f0';
+        btn.setAttribute('aria-pressed', 'false');
+      });
+      
+      button.classList.add('selected');
+      button.style.borderColor = '#2563eb';
+      button.setAttribute('aria-pressed', 'true');
+    }
+
+    function continueToPortal() {
+      const message = document.createElement('div');
+      message.textContent = 'Your preferences have been saved!';
+      message.style.cssText = 'position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: 500; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1);';
+      document.body.appendChild(message);
+      
+      sessionStorage.setItem('userPreferences', JSON.stringify(preferences));
+      
+      setTimeout(() => {
+        message.remove();
+        window.location.hash = 'portal-home';
+        loadPortalContent();
+      }, 1500);
+    }
+
+    function loadPortalContent() {
+      if (window.location.hash === '#portal-home') {
+        const savedPreferences = JSON.parse(sessionStorage.getItem('userPreferences') || '{}');
+        
+        const isHighContrast = savedPreferences.view === 'high-contrast';
+        const isLargeText = savedPreferences['text-size'] === 'large';
+        const isColorFriendly = savedPreferences.colors === 'color-friendly';
+        const captionsEnabled = savedPreferences.captions === 'captions';
+        
+        const bgColor = isHighContrast ? '#000000' : (isColorFriendly ? '#f0f4f8' : defaultConfig.background_color);
+        const cardBg = isHighContrast ? '#1a1a1a' : '#ffffff';
+        const textColor = isHighContrast ? '#ffffff' : (isColorFriendly ? '#1a365d' : defaultConfig.text_color);
+        const headingColor = isHighContrast ? '#ffff00' : (isColorFriendly ? '#2c5282' : defaultConfig.heading_color);
+        const primaryColor = isHighContrast ? '#ffff00' : (isColorFriendly ? '#2c5282' : defaultConfig.primary_color);
+        const secondaryTextColor = isHighContrast ? '#cccccc' : (isColorFriendly ? '#4a5568' : '#64748b');
+        const accentBg = isHighContrast ? '#333333' : (isColorFriendly ? '#e6f2ff' : '#dbeafe');
+        const borderColor = isHighContrast ? '#ffff00' : (isColorFriendly ? '#2c5282' : defaultConfig.primary_color);
+        
+        const fontMultiplier = isLargeText ? 1.3 : 1;
+        const h1Size = 2 * fontMultiplier;
+        const h3Size = 1.25 * fontMultiplier;
+        const baseSize = 1 * fontMultiplier;
+        const smallSize = 0.9 * fontMultiplier;
+        
+        document.querySelector('.main-wrapper').innerHTML = `
+          <div style="background: ${bgColor}; min-height: 100%; padding: 2rem;">
+            <div style="max-width: 1200px; margin: 0 auto;">
+              <div style="background: ${primaryColor}; padding: 1rem 1.5rem; border-radius: 0.75rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border: ${isHighContrast ? '2px solid ' + primaryColor : 'none'};">
+                <div style="display: flex; align-items: center; gap: 1rem; flex: 1;">
+                  <span style="font-size: 1.5rem;" aria-hidden="true">📢</span>
+                  <div>
+                    <p style="color: ${isHighContrast ? '#000000' : '#ffffff'}; font-weight: 600; font-size: ${baseSize}rem; margin-bottom: 0.25rem;">New Government Schemes Available!</p>
+                    <p style="color: ${isHighContrast ? '#000000' : '#ffffff'}; font-size: ${smallSize}rem; opacity: 0.9;">Click to explore latest programs and benefits</p>
+                  </div>
+                </div>
+                <button onclick="showSchemes()" style="background: ${isHighContrast ? '#ffff00' : '#ffffff'}; color: ${primaryColor}; padding: 0.75rem 1.5rem; border-radius: 0.5rem; border: none; cursor: pointer; font-size: ${smallSize}rem; font-weight: 600; transition: opacity 0.2s; white-space: nowrap;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                  View Schemes →
+                </button>
+              </div>
+
+              <header style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem; border: ${isHighContrast ? '2px solid ' + borderColor : 'none'};">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                  <div style="display: flex; align-items: center; gap: 1rem;">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <circle cx="24" cy="24" r="22" fill="${primaryColor}" stroke="${isHighContrast ? borderColor : primaryColor}" stroke-width="2"/>
+                      <path d="M24 8L26.5 16.5L35 19L26.5 21.5L24 30L21.5 21.5L13 19L21.5 16.5L24 8Z" fill="${isHighContrast ? '#000000' : '#ffffff'}"/>
+                      <circle cx="24" cy="24" r="6" fill="${isHighContrast ? '#000000' : '#ffffff'}"/>
+                    </svg>
+                    <div>
+                      <h1 style="color: ${headingColor}; font-size: ${h1Size}rem; font-weight: bold; margin-bottom: 0.5rem;">Citizen Services Portal</h1>
+                      <p style="color: ${textColor}; font-size: ${baseSize}rem;">Access government services and information</p>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 0.75rem; align-items: center;">
+                    <div style="position: relative;">
+                      <button id="languageButton" onclick="toggleLanguageMenu()" style="background: ${cardBg}; color: ${textColor}; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 2px solid ${borderColor}; cursor: pointer; font-size: ${baseSize}rem; font-weight: 600; transition: opacity 0.2s; display: flex; align-items: center; gap: 0.5rem;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'" aria-haspopup="true" aria-expanded="false">
+                        🌐 <span id="currentLanguage">English</span>
+                      </button>
+                      <div id="languageMenu" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 0.5rem; background: ${cardBg}; border: 2px solid ${borderColor}; border-radius: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); min-width: 200px; max-height: 400px; overflow-y: auto; z-index: 1000;">
+                        <button onclick="selectLanguage('English')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇬🇧 English</button>
+                        <button onclick="selectLanguage('हिन्दी')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 हिन्दी (Hindi)</button>
+                        <button onclick="selectLanguage('বাংলা')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ���াংলা (Bengali)</button>
+                        <button onclick="selectLanguage('తెలుగు')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 తెలుగు (Telugu)</button>
+                        <button onclick="selectLanguage('मराठी')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮���� मराठी (Marathi)</button>
+                        <button onclick="selectLanguage('தமிழ்')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 தமிழ் (Tamil)</button>
+                        <button onclick="selectLanguage('ગુજરાતી')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ગુજરાતી (Gujarati)</button>
+                        <button onclick="selectLanguage('ಕನ್ನಡ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ಕನ್ನಡ (Kannada)</button>
+                        <button onclick="selectLanguage('മലയാളം')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 മലയാളം (Malayalam)</button>
+                        <button onclick="selectLanguage('ਪੰਜਾਬੀ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</button>
+                        <button onclick="selectLanguage('ଓଡ଼ିଆ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ଓଡ଼ିଆ (Odia)</button>
+                        <button onclick="selectLanguage('অসমীয়া')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 অসমীয়া (Assamese)</button>
+                        <button onclick="selectLanguage('اردو')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 اردو (Urdu)</button>
+                      </div>
+                    </div>
+                    <button onclick="showPreferences()" style="background: ${primaryColor}; color: ${isHighContrast ? '#000000' : '#ffffff'}; padding: 0.75rem 1.5rem; border-radius: 0.5rem; border: ${isHighContrast ? '2px solid ' + primaryColor : 'none'}; cursor: pointer; font-size: ${baseSize}rem; font-weight: 600; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                      ⚙️ Preferences
+                    </button>
+                  </div>
+                </div>
+              </header>
+
+              <div style="background: ${accentBg}; padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 2rem; border-left: 4px solid ${borderColor};">
+                <p style="color: ${textColor}; font-weight: 600; margin-bottom: 1rem; font-size: ${baseSize}rem;">✓ Your preferences are active - Click to toggle:</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem;">
+                  <button onclick="togglePreference('view')" style="background: ${cardBg}; border: 2px solid ${borderColor}; padding: 0.75rem 1rem; border-radius: 0.5rem; cursor: pointer; text-align: left; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                    <div style="font-weight: 600; color: ${headingColor}; font-size: ${smallSize}rem; margin-bottom: 0.25rem;">
+                      ${savedPreferences.view === 'high-contrast' ? '🌓 High Contrast' : '☀️ Standard View'}
+                    </div>
+                    <div style="font-size: ${smallSize * 0.85}rem; color: ${secondaryTextColor};">Click to toggle</div>
+                  </button>
+
+                  <button onclick="togglePreference('text-size')" style="background: ${cardBg}; border: 2px solid ${borderColor}; padding: 0.75rem 1rem; border-radius: 0.5rem; cursor: pointer; text-align: left; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                    <div style="font-weight: 600; color: ${headingColor}; font-size: ${smallSize}rem; margin-bottom: 0.25rem;">
+                      ${savedPreferences['text-size'] === 'large' ? '🔍 Large Text' : '📝 Normal Text'}
+                    </div>
+                    <div style="font-size: ${smallSize * 0.85}rem; color: ${secondaryTextColor};">Click to toggle</div>
+                  </button>
+
+                  <button onclick="togglePreference('colors')" style="background: ${cardBg}; border: 2px solid ${borderColor}; padding: 0.75rem 1rem; border-radius: 0.5rem; cursor: pointer; text-align: left; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                    <div style="font-weight: 600; color: ${headingColor}; font-size: ${smallSize}rem; margin-bottom: 0.25rem;">
+                      ${savedPreferences.colors === 'color-friendly' ? '👁️ Color-Friendly' : '🎨 Standard Colors'}
+                    </div>
+                    <div style="font-size: ${smallSize * 0.85}rem; color: ${secondaryTextColor};">Click to toggle</div>
+                  </button>
+
+                  <button onclick="togglePreference('captions')" style="background: ${cardBg}; border: 2px solid ${borderColor}; padding: 0.75rem 1rem; border-radius: 0.5rem; cursor: pointer; text-align: left; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                    <div style="font-weight: 600; color: ${headingColor}; font-size: ${smallSize}rem; margin-bottom: 0.25rem;">
+                      ${savedPreferences.captions === 'captions' ? '📺 Captions On' : '📄 Text Content'}
+                    </div>
+                    <div style="font-size: ${smallSize * 0.85}rem; color: ${secondaryTextColor};">Click to toggle</div>
+                  </button>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <button onclick="navigateToService('applications')" style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; border: ${isHighContrast ? '2px solid ' + borderColor : 'none'}; text-align: left; width: 100%;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                  <div style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true">📋</div>
+                  <h3 style="color: ${headingColor}; font-size: ${h3Size}rem; font-weight: 600; margin-bottom: 0.5rem;">Applications & Forms</h3>
+                  <p style="color: ${secondaryTextColor}; font-size: ${smallSize}rem;">Submit and track applications, access downloadable forms</p>
+                  ${captionsEnabled ? '<p style="color: ' + primaryColor + '; font-size: ' + (smallSize * 0.9) + 'rem; margin-top: 0.5rem; font-weight: 500;">[Click to access forms and applications]</p>' : ''}
+                </button>
+
+                <button onclick="navigateToService('payments')" style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; border: ${isHighContrast ? '2px solid ' + borderColor : 'none'}; text-align: left; width: 100%;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                  <div style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true">💳</div>
+                  <h3 style="color: ${headingColor}; font-size: ${h3Size}rem; font-weight: 600; margin-bottom: 0.5rem;">Payments & Bills</h3>
+                  <p style="color: ${secondaryTextColor}; font-size: ${smallSize}rem;">Pay bills, view payment history, manage accounts</p>
+                  ${captionsEnabled ? '<p style="color: ' + primaryColor + '; font-size: ' + (smallSize * 0.9) + 'rem; margin-top: 0.5rem; font-weight: 500;">[Click to manage payments]</p>' : ''}
+                </button>
+
+                <button onclick="navigateToService('documents')" style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; border: ${isHighContrast ? '2px solid ' + borderColor : 'none'}; text-align: left; width: 100%;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                  <div style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true">📄</div>
+                  <h3 style="color: ${headingColor}; font-size: ${h3Size}rem; font-weight: 600; margin-bottom: 0.5rem;">Documents & Records</h3>
+                  <p style="color: ${secondaryTextColor}; font-size: ${smallSize}rem;">Request official documents, view records, certifications</p>
+                  ${captionsEnabled ? '<p style="color: ' + primaryColor + '; font-size: ' + (smallSize * 0.9) + 'rem; margin-top: 0.5rem; font-weight: 500;">[Click to access documents]</p>' : ''}
+                </button>
+
+                <button onclick="navigateToService('services')" style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; border: ${isHighContrast ? '2px solid ' + borderColor : 'none'}; text-align: left; width: 100%;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                  <div style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true">🏛️</div>
+                  <h3 style="color: ${headingColor}; font-size: ${h3Size}rem; font-weight: 600; margin-bottom: 0.5rem;">Government Services</h3>
+                  <p style="color: ${secondaryTextColor}; font-size: ${smallSize}rem;">Browse all available government services and programs</p>
+                  ${captionsEnabled ? '<p style="color: ' + primaryColor + '; font-size: ' + (smallSize * 0.9) + 'rem; margin-top: 0.5rem; font-weight: 500;">[Click to browse services]</p>' : ''}
+                </button>
+
+                <button onclick="navigateToService('support')" style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; border: ${isHighContrast ? '2px solid ' + borderColor : 'none'}; text-align: left; width: 100%;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                  <div style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true">💬</div>
+                  <h3 style="color: ${headingColor}; font-size: ${h3Size}rem; font-weight: 600; margin-bottom: 0.5rem;">Support & Help</h3>
+                  <p style="color: ${secondaryTextColor}; font-size: ${smallSize}rem;">Get assistance, contact support, FAQs and resources</p>
+                  ${captionsEnabled ? '<p style="color: ' + primaryColor + '; font-size: ' + (smallSize * 0.9) + 'rem; margin-top: 0.5rem; font-weight: 500;">[Click to get help]</p>' : ''}
+                </button>
+
+                <button onclick="navigateToService('account')" style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; border: ${isHighContrast ? '2px solid ' + borderColor : 'none'}; text-align: left; width: 100%;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                  <div style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true">👤</div>
+                  <h3 style="color: ${headingColor}; font-size: ${h3Size}rem; font-weight: 600; margin-bottom: 0.5rem;">My Account</h3>
+                  <p style="color: ${secondaryTextColor}; font-size: ${smallSize}rem;">Manage profile, view notifications, update information</p>
+                  ${captionsEnabled ? '<p style="color: ' + primaryColor + '; font-size: ' + (smallSize * 0.9) + 'rem; margin-top: 0.5rem; font-weight: 500;">[Click to manage account]</p>' : ''}
+                </button>
+              </div>
+
+              <div style="background: ${cardBg}; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: ${isHighContrast ? '2px solid ' + borderColor : 'none'};">
+                <h3 style="color: ${headingColor}; font-size: ${h3Size}rem; font-weight: 600; margin-bottom: 1rem;">Quick Links</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+                  <a href="javascript:void(0)" onclick="navigateToQuickLink('emergency')" style="color: ${primaryColor}; text-decoration: underline; font-weight: 600; font-size: ${baseSize}rem;">Emergency Services</a>
+                  <span style="color: ${secondaryTextColor};">���</span>
+                  <a href="javascript:void(0)" onclick="navigateToQuickLink('health')" style="color: ${primaryColor}; text-decoration: underline; font-weight: 600; font-size: ${baseSize}rem;">Public Health</a>
+                  <span style="color: ${secondaryTextColor};">•</span>
+                  <a href="javascript:void(0)" onclick="navigateToQuickLink('education')" style="color: ${primaryColor}; text-decoration: underline; font-weight: 600; font-size: ${baseSize}rem;">Education</a>
+                  <span style="color: ${secondaryTextColor};">•</span>
+                  <a href="javascript:void(0)" onclick="navigateToQuickLink('transportation')" style="color: ${primaryColor}; text-decoration: underline; font-weight: 600; font-size: ${baseSize}rem;">Transportation</a>
+                  <span style="color: ${secondaryTextColor};">•</span>
+                  <a href="javascript:void(0)" onclick="navigateToQuickLink('housing')" style="color: ${primaryColor}; text-decoration: underline; font-weight: 600; font-size: ${baseSize}rem;">Housing</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function togglePreference(category) {
+      const currentPrefs = JSON.parse(sessionStorage.getItem('userPreferences') || '{}');
+      
+      switch(category) {
+        case 'view':
+          currentPrefs.view = currentPrefs.view === 'high-contrast' ? 'standard' : 'high-contrast';
+          break;
+        case 'text-size':
+          currentPrefs['text-size'] = currentPrefs['text-size'] === 'large' ? 'normal' : 'large';
+          break;
+        case 'colors':
+          currentPrefs.colors = currentPrefs.colors === 'color-friendly' ? 'standard' : 'color-friendly';
+          break;
+        case 'captions':
+          currentPrefs.captions = currentPrefs.captions === 'captions' ? 'text' : 'captions';
+          break;
+      }
+      
+      sessionStorage.setItem('userPreferences', JSON.stringify(currentPrefs));
+      
+      showToast('Preference updated! Reloading portal...');
+      setTimeout(() => {
+        loadPortalContent();
+      }, 500);
+    }
+
+    function navigateToService(serviceName) {
+      sessionStorage.setItem('currentService', serviceName);
+      window.location.hash = 'service-page';
+      loadServicePage(serviceName);
+    }
+
+    function navigateToQuickLink(linkName) {
+      sessionStorage.setItem('currentService', linkName);
+      window.location.hash = 'service-page';
+      loadServicePage(linkName);
+    }
+
+    function loadServicePage(serviceName) {
+      const savedPreferences = JSON.parse(sessionStorage.getItem('userPreferences') || '{}');
+      
+      const isHighContrast = savedPreferences.view === 'high-contrast';
+      const isLargeText = savedPreferences['text-size'] === 'large';
+      const isColorFriendly = savedPreferences.colors === 'color-friendly';
+      const captionsEnabled = savedPreferences.captions === 'captions';
+      
+      const bgColor = isHighContrast ? '#000000' : (isColorFriendly ? '#f0f4f8' : defaultConfig.background_color);
+      const cardBg = isHighContrast ? '#1a1a1a' : '#ffffff';
+      const textColor = isHighContrast ? '#ffffff' : (isColorFriendly ? '#1a365d' : defaultConfig.text_color);
+      const headingColor = isHighContrast ? '#ffff00' : (isColorFriendly ? '#2c5282' : defaultConfig.heading_color);
+      const primaryColor = isHighContrast ? '#ffff00' : (isColorFriendly ? '#2c5282' : defaultConfig.primary_color);
+      const secondaryTextColor = isHighContrast ? '#cccccc' : (isColorFriendly ? '#4a5568' : '#64748b');
+      const borderColor = isHighContrast ? '#ffff00' : (isColorFriendly ? '#2c5282' : defaultConfig.primary_color);
+      
+      const fontMultiplier = isLargeText ? 1.3 : 1;
+      const h1Size = 2 * fontMultiplier;
+      const h2Size = 1.5 * fontMultiplier;
+      const baseSize = 1 * fontMultiplier;
+      const smallSize = 0.9 * fontMultiplier;
+
+      const serviceContent = {
+        'applications': {
+          icon: '📋',
+          title: 'Applications & Forms',
+          description: 'Submit and track your applications',
+          sections: [
+            { title: 'New Application', desc: 'Start a new application for government services', action: 'start-application' },
+            { title: 'Track Application', desc: 'Check the status of your submitted applications', action: 'track-application' },
+            { title: 'Download Forms', desc: 'Access and download required forms', action: 'download-forms' },
+            { title: 'Application History', desc: 'View all your past applications', action: 'view-history' }
+          ]
+        },
+        'payments': {
+          icon: '💳',
+          title: 'Payments & Bills',
+          description: 'Manage your payments and view billing history',
+          sections: [
+            { title: 'Make Payment', desc: 'Pay your bills and fees online', action: 'make-payment' },
+            { title: 'Payment History', desc: 'View all your past transactions', action: 'payment-history' },
+            { title: 'Manage Auto-Pay', desc: 'Set up automatic payment schedules', action: 'auto-pay' },
+            { title: 'Download Receipts', desc: 'Get receipts for your payments', action: 'receipts' }
+          ]
+        },
+        'documents': {
+          icon: '📄',
+          title: 'Documents & Records',
+          description: 'Request and access your official documents',
+          sections: [
+            { title: 'Request Document', desc: 'Request birth certificates, permits, and more', action: 'request-doc' },
+            { title: 'My Documents', desc: 'View and download your stored documents', action: 'my-docs' },
+            { title: 'Document Verification', desc: 'Verify the authenticity of documents', action: 'verify' },
+            { title: 'Archive Access', desc: 'Access historical records and archives', action: 'archive' }
+          ]
+        },
+        'services': {
+          icon: '🏛️',
+          title: 'Government Services',
+          description: 'Browse all available services and programs',
+          sections: [
+            { title: 'Service Directory', desc: 'Complete list of all government services', action: 'directory' },
+            { title: 'Licensing & Permits', desc: 'Apply for licenses and permits', action: 'licensing' },
+            { title: 'Public Programs', desc: 'Explore available public assistance programs', action: 'programs' },
+            { title: 'Community Resources', desc: 'Access local community resources', action: 'resources' }
+          ]
+        },
+        'support': {
+          icon: '💬',
+          title: 'Support & Help',
+          description: 'Get assistance and find answers',
+          sections: [
+            { title: 'Contact Support', desc: 'Reach out to our support team', action: 'contact' },
+            { title: 'FAQ', desc: 'Frequently asked questions and answers', action: 'faq' },
+            { title: 'Live Chat', desc: 'Chat with a support representative', action: 'chat' },
+            { title: 'User Guides', desc: 'Access helpful tutorials and guides', action: 'guides' }
+          ]
+        },
+        'account': {
+          icon: '👤',
+          title: 'My Account',
+          description: 'Manage your profile and settings',
+          sections: [
+            { title: 'Profile Information', desc: 'Update your personal information', action: 'profile' },
+            { title: 'Security Settings', desc: 'Manage password and security options', action: 'security' },
+            { title: 'Notifications', desc: 'Configure notification preferences', action: 'notifications' },
+            { title: 'Privacy Settings', desc: 'Control your privacy and data sharing', action: 'privacy' }
+          ]
+        },
+        'emergency': {
+          icon: '🚨',
+          title: 'Emergency Services',
+          description: 'Access critical emergency information',
+          sections: [
+            { title: 'Emergency Contacts', desc: 'Important emergency phone numbers', action: 'contacts' },
+            { title: 'Report Emergency', desc: 'Report an emergency situation', action: 'report' },
+            { title: 'Emergency Alerts', desc: 'View active emergency alerts', action: 'alerts' },
+            { title: 'Safety Resources', desc: 'Emergency preparedness information', action: 'safety' }
+          ]
+        },
+        'health': {
+          icon: '🏥',
+          title: 'Public Health',
+          description: 'Health services and information',
+          sections: [
+            { title: 'Health Services', desc: 'Access public health services', action: 'services' },
+            { title: 'Vaccination Records', desc: 'View and update vaccination history', action: 'vaccines' },
+            { title: 'Health Alerts', desc: 'Current health advisories and alerts', action: 'alerts' },
+            { title: 'Resources', desc: 'Health information and resources', action: 'resources' }
+          ]
+        },
+        'education': {
+          icon: '🎓',
+          title: 'Education',
+          description: 'Educational services and resources',
+          sections: [
+            { title: 'School Registration', desc: 'Register for public schools', action: 'register' },
+            { title: 'Educational Programs', desc: 'Browse available programs', action: 'programs' },
+            { title: 'Scholarships', desc: 'Find scholarship opportunities', action: 'scholarships' },
+            { title: 'Resources', desc: 'Educational resources and materials', action: 'resources' }
+          ]
+        },
+        'transportation': {
+          icon: '🚌',
+          title: 'Transportation',
+          description: 'Public transportation and services',
+          sections: [
+            { title: 'Routes & Schedules', desc: 'View bus and transit schedules', action: 'schedules' },
+            { title: 'Transit Pass', desc: 'Purchase and manage transit passes', action: 'passes' },
+            { title: 'Service Updates', desc: 'Real-time service updates', action: 'updates' },
+            { title: 'Plan Trip', desc: 'Plan your journey', action: 'plan' }
+          ]
+        },
+        'housing': {
+          icon: '🏠',
+          title: 'Housing',
+          description: 'Housing assistance and resources',
+          sections: [
+            { title: 'Housing Programs', desc: 'Affordable housing programs', action: 'programs' },
+            { title: 'Apply for Assistance', desc: 'Apply for housing assistance', action: 'apply' },
+            { title: 'Rental Resources', desc: 'Tenant rights and resources', action: 'rental' },
+            { title: 'Property Services', desc: 'Property-related services', action: 'property' }
+          ]
+        }
+      };
+
+      const content = serviceContent[serviceName] || serviceContent['applications'];
+
+      document.querySelector('.main-wrapper').innerHTML = `
+        <div style="background: ${bgColor}; min-height: 100%; padding: 2rem;">
+          <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="margin-bottom: 2rem;">
+              <button onclick="backToPortal()" style="background: ${cardBg}; color: ${primaryColor}; padding: 0.75rem 1.5rem; border-radius: 0.5rem; border: 2px solid ${borderColor}; cursor: pointer; font-size: ${baseSize}rem; font-weight: 600; transition: opacity 0.2s; margin-bottom: 1rem;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                ← Back to Portal
+              </button>
+            </div>
+
+            <header style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem; border: ${isHighContrast ? '2px solid ' + borderColor : 'none'};">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                <div style="display: flex; align-items: center; gap: 1.5rem;">
+                  <div style="font-size: 4rem;" aria-hidden="true">${content.icon}</div>
+                  <div>
+                    <h1 style="color: ${headingColor}; font-size: ${h1Size}rem; font-weight: bold; margin-bottom: 0.5rem;">${content.title}</h1>
+                    <p style="color: ${textColor}; font-size: ${baseSize}rem;">${content.description}</p>
+                  </div>
+                </div>
+                <div style="position: relative;">
+                  <button id="languageButton" onclick="toggleLanguageMenu()" style="background: ${cardBg}; color: ${textColor}; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 2px solid ${borderColor}; cursor: pointer; font-size: ${baseSize}rem; font-weight: 600; transition: opacity 0.2s; display: flex; align-items: center; gap: 0.5rem;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'" aria-haspopup="true" aria-expanded="false">
+                    🌐 <span id="currentLanguage">English</span>
+                  </button>
+                  <div id="languageMenu" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 0.5rem; background: ${cardBg}; border: 2px solid ${borderColor}; border-radius: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); min-width: 200px; max-height: 400px; overflow-y: auto; z-index: 1000;">
+                    <button onclick="selectLanguage('English')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇬🇧 English</button>
+                    <button onclick="selectLanguage('हिन्दी')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 हि���्दी (Hindi)</button>
+                    <button onclick="selectLanguage('বাংলা')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 বাংলা (Bengali)</button>
+                    <button onclick="selectLanguage('తెలుగు')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 తెలుగు (Telugu)</button>
+                    <button onclick="selectLanguage('मराठी')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 मराठी (Marathi)</button>
+                    <button onclick="selectLanguage('தமிழ்')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 தமிழ் (Tamil)</button>
+                    <button onclick="selectLanguage('ગુજરાતી')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ગુજરાતી (Gujarati)</button>
+                    <button onclick="selectLanguage('ಕನ್ನಡ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ಕನ್ನಡ (Kannada)</button>
+                    <button onclick="selectLanguage('മലയാളം')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 മലയാളം (Malayalam)</button>
+                    <button onclick="selectLanguage('ਪੰਜਾਬੀ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</button>
+                    <button onclick="selectLanguage('ଓଡ଼ିଆ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ଓଡ଼ିଆ (Odia)</button>
+                    <button onclick="selectLanguage('অসমীয়া')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 অসমীয়া (Assamese)</button>
+                    <button onclick="selectLanguage('اردو')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 اردو (Urdu)</button>
+                  </div>
+                </div>
+              </div>
+              ${captionsEnabled ? '<p style="color: ' + primaryColor + '; font-size: ' + smallSize + 'rem; font-weight: 500;">[Select an option below to continue]</p>' : ''}
+            </header>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+              ${content.sections.map(section => `
+                <button onclick="handleServiceAction('${section.action}', '${section.title}')" style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; border: ${isHighContrast ? '2px solid ' + borderColor : 'none'}; text-align: left; width: 100%;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                  <h3 style="color: ${headingColor}; font-size: ${h2Size}rem; font-weight: 600; margin-bottom: 0.75rem;">${section.title}</h3>
+                  <p style="color: ${secondaryTextColor}; font-size: ${baseSize}rem;">${section.desc}</p>
+                  ${captionsEnabled ? '<p style="color: ' + primaryColor + '; font-size: ' + (smallSize * 0.9) + 'rem; margin-top: 0.5rem; font-weight: 500;">[Click to access ' + section.title.toLowerCase() + ']</p>' : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleServiceAction(action, title) {
+      showToast(`Opening ${title}...`);
+    }
+
+    function backToPortal() {
+      window.location.hash = 'portal-home';
+      loadPortalContent();
+    }
+
+    function showSchemes() {
+      sessionStorage.setItem('currentService', 'schemes');
+      window.location.hash = 'schemes-page';
+      loadSchemesPage();
+    }
+
+    function loadSchemesPage() {
+      const savedPreferences = JSON.parse(sessionStorage.getItem('userPreferences') || '{}');
+      
+      const isHighContrast = savedPreferences.view === 'high-contrast';
+      const isLargeText = savedPreferences['text-size'] === 'large';
+      const isColorFriendly = savedPreferences.colors === 'color-friendly';
+      const captionsEnabled = savedPreferences.captions === 'captions';
+      
+      const bgColor = isHighContrast ? '#000000' : (isColorFriendly ? '#f0f4f8' : defaultConfig.background_color);
+      const cardBg = isHighContrast ? '#1a1a1a' : '#ffffff';
+      const textColor = isHighContrast ? '#ffffff' : (isColorFriendly ? '#1a365d' : defaultConfig.text_color);
+      const headingColor = isHighContrast ? '#ffff00' : (isColorFriendly ? '#2c5282' : defaultConfig.heading_color);
+      const primaryColor = isHighContrast ? '#ffff00' : (isColorFriendly ? '#2c5282' : defaultConfig.primary_color);
+      const secondaryTextColor = isHighContrast ? '#cccccc' : (isColorFriendly ? '#4a5568' : '#64748b');
+      const borderColor = isHighContrast ? '#ffff00' : (isColorFriendly ? '#2c5282' : defaultConfig.primary_color);
+      const successColor = isHighContrast ? '#ffff00' : '#10b981';
+      
+      const fontMultiplier = isLargeText ? 1.3 : 1;
+      const h1Size = 2 * fontMultiplier;
+      const h2Size = 1.5 * fontMultiplier;
+      const h3Size = 1.25 * fontMultiplier;
+      const baseSize = 1 * fontMultiplier;
+      const smallSize = 0.9 * fontMultiplier;
+
+      const schemes = [
+        {
+          title: 'Digital India Initiative',
+          category: 'Technology',
+          description: 'Transform India into a digitally empowered society with universal digital literacy and access.',
+          benefits: ['Free digital literacy training', 'Internet connectivity support', 'E-governance services'],
+          eligibility: 'All citizens',
+          deadline: 'Ongoing',
+          isNew: true
+        },
+        {
+          title: 'Affordable Housing Scheme',
+          category: 'Housing',
+          description: 'Provides financial assistance to low-income families for purchasing or constructing homes.',
+          benefits: ['Up to $50,000 subsidy', 'Low-interest loans', 'Priority allocation'],
+          eligibility: 'Annual income below $30,000',
+          deadline: 'December 31, 2024',
+          isNew: true
+        },
+        {
+          title: 'Small Business Support Program',
+          category: 'Business',
+          description: 'Financial and technical support for small and medium enterprises to boost growth.',
+          benefits: ['Collateral-free loans', 'Business training', 'Marketing support'],
+          eligibility: 'Registered small businesses',
+          deadline: 'March 15, 2025',
+          isNew: false
+        },
+        {
+          title: 'Student Scholarship Fund',
+          category: 'Education',
+          description: 'Merit and need-based scholarships for students pursuing higher education.',
+          benefits: ['Full tuition coverage', 'Living allowance', 'Book stipend'],
+          eligibility: 'Students with 85%+ grades or financial need',
+          deadline: 'August 30, 2024',
+          isNew: true
+        },
+        {
+          title: 'Healthcare Access Program',
+          category: 'Health',
+          description: 'Free and subsidized healthcare services for all citizens under universal coverage.',
+          benefits: ['Free primary care', 'Subsidized medicines', 'Emergency coverage'],
+          eligibility: 'All citizens',
+          deadline: 'Ongoing',
+          isNew: false
+        },
+        {
+          title: 'Green Energy Incentive',
+          category: 'Environment',
+          description: 'Subsidies and tax benefits for adopting renewable energy solutions.',
+          benefits: ['Solar panel subsidies', 'Tax rebates', 'Installation support'],
+          eligibility: 'Homeowners and businesses',
+          deadline: 'June 30, 2025',
+          isNew: true
+        }
+      ];
+
+      document.querySelector('.main-wrapper').innerHTML = `
+        <div style="background: ${bgColor}; min-height: 100%; padding: 2rem;">
+          <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="margin-bottom: 2rem;">
+              <button onclick="backToPortal()" style="background: ${cardBg}; color: ${primaryColor}; padding: 0.75rem 1.5rem; border-radius: 0.5rem; border: 2px solid ${borderColor}; cursor: pointer; font-size: ${baseSize}rem; font-weight: 600; transition: opacity 0.2s; margin-bottom: 1rem;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                ← Back to Portal
+              </button>
+            </div>
+
+            <header style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem; border: ${isHighContrast ? '2px solid ' + borderColor : 'none'};">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                <div style="display: flex; align-items: center; gap: 1.5rem;">
+                  <div style="font-size: 4rem;" aria-hidden="true">📢</div>
+                  <div>
+                    <h1 style="color: ${headingColor}; font-size: ${h1Size}rem; font-weight: bold; margin-bottom: 0.5rem;">Government Schemes & Programs</h1>
+                    <p style="color: ${textColor}; font-size: ${baseSize}rem;">Discover benefits and programs available to you</p>
+                  </div>
+                </div>
+                <div style="position: relative;">
+                  <button id="languageButton" onclick="toggleLanguageMenu()" style="background: ${cardBg}; color: ${textColor}; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 2px solid ${borderColor}; cursor: pointer; font-size: ${baseSize}rem; font-weight: 600; transition: opacity 0.2s; display: flex; align-items: center; gap: 0.5rem;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'" aria-haspopup="true" aria-expanded="false">
+                    🌐 <span id="currentLanguage">English</span>
+                  </button>
+                  <div id="languageMenu" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 0.5rem; background: ${cardBg}; border: 2px solid ${borderColor}; border-radius: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); min-width: 200px; max-height: 400px; overflow-y: auto; z-index: 1000;">
+                    <button onclick="selectLanguage('English')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇬🇧 English</button>
+                    <button onclick="selectLanguage('हिन्दी')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 हिन्दी (Hindi)</button>
+                    <button onclick="selectLanguage('বাংলা')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 বাংলা (Bengali)</button>
+                    <button onclick="selectLanguage('తెలుగు')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 తెలుగు (Telugu)</button>
+                    <button onclick="selectLanguage('मराठी')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 मराठी (Marathi)</button>
+                    <button onclick="selectLanguage('தமிழ்')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 தமிழ் (Tamil)</button>
+                    <button onclick="selectLanguage('ગુજરાતી')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ગુજરાતી (Gujarati)</button>
+                    <button onclick="selectLanguage('ಕನ್ನಡ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ಕನ್ನಡ (Kannada)</button>
+                    <button onclick="selectLanguage('മലയാളം')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 മലയാളം (Malayalam)</button>
+                    <button onclick="selectLanguage('ਪੰਜਾਬੀ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</button>
+                    <button onclick="selectLanguage('ଓଡ଼ିଆ')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 ଓଡ଼ିଆ (Odia)</button>
+                    <button onclick="selectLanguage('অসমীয়া')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'};" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 অসমীয়া (Assamese)</button>
+                    <button onclick="selectLanguage('اردو')" style="width: 100%; text-align: left; padding: 0.75rem 1rem; background: transparent; border: none; color: ${textColor}; font-size: ${smallSize}rem; cursor: pointer; transition: background 0.2s;" onmouseover="this.style.background='${isHighContrast ? '#333333' : '#f1f5f9'}'" onmouseout="this.style.background='transparent'">🇮🇳 اردو (Urdu)</button>
+                  </div>
+                </div>
+              </div>
+              ${captionsEnabled ? '<p style="color: ' + primaryColor + '; font-size: ' + smallSize + 'rem; font-weight: 500;">[Browse schemes below and click Apply Now to get started]</p>' : ''}
+            </header>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem;">
+              ${schemes.map(scheme => `
+                <div style="background: ${cardBg}; padding: 2rem; border-radius: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: ${isHighContrast ? '2px solid ' + borderColor : 'none'}; position: relative;">
+                  ${scheme.isNew ? `<div style="position: absolute; top: 1rem; right: 1rem; background: ${successColor}; color: ${isHighContrast ? '#000000' : '#ffffff'}; padding: 0.375rem 0.75rem; border-radius: 0.375rem; font-size: ${smallSize * 0.85}rem; font-weight: 600;">NEW</div>` : ''}
+                  
+                  <div style="margin-bottom: 1rem;">
+                    <div style="display: inline-block; background: ${isHighContrast ? '#333333' : '#e0e7ff'}; color: ${primaryColor}; padding: 0.375rem 0.875rem; border-radius: 0.375rem; font-size: ${smallSize * 0.9}rem; font-weight: 600; margin-bottom: 0.75rem;">${scheme.category}</div>
+                    <h3 style="color: ${headingColor}; font-size: ${h3Size}rem; font-weight: 600; margin-bottom: 0.75rem;">${scheme.title}</h3>
+                    <p style="color: ${textColor}; font-size: ${baseSize}rem; line-height: 1.5; margin-bottom: 1rem;">${scheme.description}</p>
+                  </div>
+
+                  <div style="margin-bottom: 1rem;">
+                    <h4 style="color: ${headingColor}; font-size: ${baseSize}rem; font-weight: 600; margin-bottom: 0.5rem;">Key Benefits:</h4>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                      ${scheme.benefits.map(benefit => `
+                        <li style="color: ${textColor}; font-size: ${smallSize}rem; margin-bottom: 0.375rem; padding-left: 1.5rem; position: relative;">
+                          <span style="position: absolute; left: 0; color: ${successColor};">✓</span>
+                          ${benefit}
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+
+                  <div style="border-top: 1px solid ${isHighContrast ? borderColor : '#e2e8f0'}; padding-top: 1rem; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                      <span style="color: ${secondaryTextColor}; font-size: ${smallSize}rem; font-weight: 500;">Eligibility:</span>
+                      <span style="color: ${textColor}; font-size: ${smallSize}rem; font-weight: 600;">${scheme.eligibility}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                      <span style="color: ${secondaryTextColor}; font-size: ${smallSize}rem; font-weight: 500;">Deadline:</span>
+                      <span style="color: ${textColor}; font-size: ${smallSize}rem; font-weight: 600;">${scheme.deadline}</span>
+                    </div>
+                  </div>
+
+                  <button onclick="applyToScheme('${scheme.title}')" style="background: ${primaryColor}; color: ${isHighContrast ? '#000000' : '#ffffff'}; padding: 0.875rem 1.5rem; border-radius: 0.5rem; border: ${isHighContrast ? '2px solid ' + primaryColor : 'none'}; cursor: pointer; font-size: ${baseSize}rem; font-weight: 600; width: 100%; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                    Apply Now
+                  </button>
+                  ${captionsEnabled ? '<p style="color: ' + primaryColor + '; font-size: ' + (smallSize * 0.85) + 'rem; margin-top: 0.5rem; text-align: center; font-weight: 500;">[Click to start application]</p>' : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyToScheme(schemeName) {
+      showToast(`Opening application for ${schemeName}...`);
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.textContent = message;
+      toast.style.cssText = 'position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 16px 32px; border-radius: 8px; font-size: 16px; font-weight: 500; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1);';
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 2000);
+    }
+
+    function toggleWelcomeLanguageMenu() {
+      const menu = document.getElementById('welcomeLanguageMenu');
+      const button = document.getElementById('welcomeLanguageButton');
+      if (menu && button) {
+        const isOpen = menu.style.display === 'block';
+        menu.style.display = isOpen ? 'none' : 'block';
+        button.setAttribute('aria-expanded', !isOpen);
+      }
+    }
+
+    function selectWelcomeLanguage(language) {
+      const currentLang = document.getElementById('welcomeCurrentLanguage');
+      if (currentLang) {
+        currentLang.textContent = language;
+      }
+      toggleWelcomeLanguageMenu();
+      sessionStorage.setItem('selectedLanguage', language);
+      showToast(`Language changed to ${language}`);
+    }
+
+    function toggleLanguageMenu() {
+      const menu = document.getElementById('languageMenu');
+      const button = document.getElementById('languageButton');
+      if (menu && button) {
+        const isOpen = menu.style.display === 'block';
+        menu.style.display = isOpen ? 'none' : 'block';
+        button.setAttribute('aria-expanded', !isOpen);
+      }
+    }
+
+    function selectLanguage(language) {
+      const currentLang = document.getElementById('currentLanguage');
+      if (currentLang) {
+        currentLang.textContent = language;
+      }
+      toggleLanguageMenu();
+      sessionStorage.setItem('selectedLanguage', language);
+      showToast(`Language changed to ${language}`);
+    }
+
+    document.addEventListener('click', function(event) {
+      const welcomeMenu = document.getElementById('welcomeLanguageMenu');
+      const welcomeButton = document.getElementById('welcomeLanguageButton');
+      if (welcomeMenu && welcomeButton && !welcomeButton.contains(event.target) && !welcomeMenu.contains(event.target)) {
+        welcomeMenu.style.display = 'none';
+        welcomeButton.setAttribute('aria-expanded', 'false');
+      }
+
+      const menu = document.getElementById('languageMenu');
+      const button = document.getElementById('languageButton');
+      if (menu && button && !button.contains(event.target) && !menu.contains(event.target)) {
+        menu.style.display = 'none';
+        button.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function showPreferences() {
+      window.location.hash = '';
+      location.reload();
+    }
+
+    // Restore saved language on page load
+    const savedLanguage = sessionStorage.getItem('selectedLanguage');
+    if (savedLanguage) {
+      const welcomeLangDisplay = document.getElementById('welcomeCurrentLanguage');
+      if (welcomeLangDisplay) {
+        welcomeLangDisplay.textContent = savedLanguage;
+      }
+    }
+
+    if (window.location.hash === '#portal-home') {
+      loadPortalContent();
+    } else if (window.location.hash === '#service-page') {
+      const serviceName = sessionStorage.getItem('currentService') || 'applications';
+      loadServicePage(serviceName);
+    } else if (window.location.hash === '#schemes-page') {
+      loadSchemesPage();
+    }
+
+    async function onConfigChange(config) {
+      const welcomeHeading = document.getElementById('welcome-heading');
+      const welcomeSubtext = document.getElementById('welcome-subtext');
+      const customizeHeading = document.getElementById('customize-heading');
+      const continueButton = document.getElementById('continue-button');
+      const supportingText = document.getElementById('supporting-text');
+      const mainWrapper = document.querySelector('.main-wrapper');
+
+      if (welcomeHeading) {
+        welcomeHeading.textContent = config.welcome_heading || defaultConfig.welcome_heading;
+        welcomeHeading.style.color = config.heading_color || defaultConfig.heading_color;
+      }
+
+      if (welcomeSubtext) {
+        welcomeSubtext.textContent = config.welcome_subtext || defaultConfig.welcome_subtext;
+        welcomeSubtext.style.color = config.text_color || defaultConfig.text_color;
+      }
+
+      if (customizeHeading) {
+        customizeHeading.textContent = config.section_heading || defaultConfig.section_heading;
+        customizeHeading.style.color = config.primary_color || defaultConfig.primary_color;
+      }
+
+      if (continueButton) {
+        continueButton.textContent = config.button_text || defaultConfig.button_text;
+        continueButton.style.background = config.primary_color || defaultConfig.primary_color;
+        continueButton.onmouseover = function() {
+          this.style.background = config.primary_hover_color || defaultConfig.primary_hover_color;
+        };
+        continueButton.onmouseout = function() {
+          this.style.background = config.primary_color || defaultConfig.primary_color;
+        };
+      }
+
+      if (supportingText) {
+        supportingText.textContent = config.supporting_text || defaultConfig.supporting_text;
+      }
+
+      if (mainWrapper) {
+        mainWrapper.style.background = config.background_color || defaultConfig.background_color;
+      }
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.primary_hover_color || defaultConfig.primary_hover_color,
+              set: (value) => {
+                config.primary_hover_color = value;
+                window.elementSdk.setConfig({ primary_hover_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.heading_color || defaultConfig.heading_color,
+              set: (value) => {
+                config.heading_color = value;
+                window.elementSdk.setConfig({ heading_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["welcome_heading", config.welcome_heading || defaultConfig.welcome_heading],
+          ["welcome_subtext", config.welcome_subtext || defaultConfig.welcome_subtext],
+          ["section_heading", config.section_heading || defaultConfig.section_heading],
+          ["button_text", config.button_text || defaultConfig.button_text],
+          ["supporting_text", config.supporting_text || defaultConfig.supporting_text]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b897119e62c7a30',t:'MTc2NzUxNjEzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
