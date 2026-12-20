@@ -1,0 +1,26 @@
+{
+  "name": "gov-portal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "National Citizen Services Portal monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm --workspace=@gov-portal/api run start:dev",
+    "dev:web": "npm --workspace=@gov-portal/web run dev",
+    "build": "npm --workspace=@gov-portal/shared run build && npm --workspace=@gov-portal/api run build && npm --workspace=@gov-portal/web run build",
+    "typecheck": "npm --workspace=@gov-portal/shared run typecheck && npm --workspace=@gov-portal/api run typecheck && npm --workspace=@gov-portal/web run typecheck",
+    "lint": "npm --workspace=@gov-portal/web run lint",
+    "test": "npm --workspace=@gov-portal/shared run test && npm --workspace=@gov-portal/api run test && npm --workspace=@gov-portal/web run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,11 @@
+// Prisma schema placeholder for Step 1 scaffold.
+// Full data models from PROJECT_PLAN.md Section 5 will be added in Step 2.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}

@@ -1,0 +1,15 @@
+{
+  "portalTitle": "National Citizen Services Portal",
+  "portalSubtitle": "Unified citizen access to schemes, category dashboards, and grievances",
+  "accessibility": {
+    "heading": "Customize Your Experience",
+    "standardView": "Standard View",
+    "highContrast": "High Contrast",
+    "normalText": "Normal Text",
+    "largeText": "Large Text",
+    "standardColors": "Standard Colors",
+    "colorFriendly": "Color-Friendly",
+    "captionsOff": "Text Content",
+    "captionsOn": "Captions On"
+  }
+}

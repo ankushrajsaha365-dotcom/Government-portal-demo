@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --portal-bg: #f4f7fb;
+  --portal-surface: #ffffff;
+  --portal-surface-alt: #eef3fa;
+  --portal-text: #0f172a;
+  --portal-muted: #475569;
+  --portal-heading: #0b2545;
+  --portal-primary: #1d4ed8;
+  --portal-primary-hover: #1e40af;
+  --portal-primary-fg: #ffffff;
+  --portal-accent: #e0ecff;
+  --portal-border: #cbd5e1;
+  --portal-hero-start: #0b2545;
+  --portal-hero-end: #1e3a8a;
+  --portal-hero-fg: #ffffff;
+  --portal-hero-muted: #cbd5e1;
+  font-size: 16px;
+}
+
+html[data-color-mode='color-friendly'] {
+  --portal-bg: #f1f5f9;
+  --portal-surface-alt: #e6eff6;
+  --portal-text: #0f2942;
+  --portal-muted: #334e68;
+  --portal-heading: #0b3954;
+  --portal-primary: #0b5394;
+  --portal-primary-hover: #073763;
+  --portal-accent: #d9eaf7;
+  --portal-border: #9fb3c8;
+  --portal-hero-start: #0b3954;
+  --portal-hero-end: #087e8b;
+}
+
+html[data-view='high-contrast'] {
+  --portal-bg: #000000;
+  --portal-surface: #121212;
+  --portal-surface-alt: #1f1f1f;
+  --portal-text: #ffffff;
+  --portal-muted: #e5e5e5;
+  --portal-heading: #ffff00;
+  --portal-primary: #ffff00;
+  --portal-primary-hover: #fde047;
+  --portal-primary-fg: #000000;
+  --portal-accent: #262626;
+  --portal-border: #ffff00;
+  --portal-hero-start: #121212;
+  --portal-hero-end: #121212;
+  --portal-hero-fg: #ffffff;
+  --portal-hero-muted: #ffff00;
+}
+
+html[data-text-size='large'] {
+  font-size: 19px;
+}
+
+body {
+  background-color: var(--portal-bg);
+  color: var(--portal-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.portal-hero-gradient {
+  background: linear-gradient(135deg, var(--portal-hero-start) 0%, var(--portal-hero-end) 100%);
+  color: var(--portal-hero-fg);
+}
+
+.portal-tricolor-bar {
+  background: linear-gradient(90deg, #ff9933 0%, #ffffff 50%, #138808 100%);
+}
+
+html[data-view='high-contrast'] .portal-tricolor-bar {
+  background: #ffff00;
+}
+
+:focus-visible {
+  outline: 3px solid var(--portal-primary);
+  outline-offset: 2px;
+}
