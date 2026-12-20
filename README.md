@@ -1,6 +1,7 @@
 # National Citizen Services Portal
 
 [![CI](https://github.com/ankushrajsaha365-dotcom/Government-portal-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/ankushrajsaha365-dotcom/Government-portal-demo/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://government-portal-demo-mx8z.vercel.app/)
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
 ![NestJS 11](https://img.shields.io/badge/NestJS-11-E0234E?logo=nestjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
@@ -8,6 +9,8 @@
 ![Accessibility WCAG 2.1 AA](https://img.shields.io/badge/Accessibility-WCAG%202.1%20AA-0B5394)
 
 A mobile-first, accessibility-driven digital public services monorepo designed to unify government welfare scheme discovery, category-specific citizen dashboards, and department grievance redressal in one portal.
+
+**Live Web Portal:** [https://government-portal-demo-mx8z.vercel.app/](https://government-portal-demo-mx8z.vercel.app/)
 
 > **Disclaimer (Mock Data Environment):** This repository is a demonstration implementation aligned with [PROJECT_PLAN.md](./PROJECT_PLAN.md). All schemes, helplines, and workflows currently operate on mock/seeded data with no live government API integrations or raw identity number storage.
 
@@ -151,21 +154,21 @@ cp apps/web/.env.example apps/web/.env.local
 | Variable | Workspace | Default / Example | Description |
 |---|---|---|---|
 | `PORT` | `apps/api` | `4000` | Backend HTTP port |
-| `CORS_ORIGIN` | `apps/api` | `http://localhost:3000` | Allowed frontend origin |
+| `CORS_ORIGIN` | `apps/api` | `https://government-portal-demo-mx8z.vercel.app` | Allowed frontend origin(s), comma-separated |
 | `DATABASE_URL` | `apps/api` | `postgresql://postgres:postgres@localhost:5432/gov_portal?schema=public` | PostgreSQL connection URL |
 | `JWT_SECRET` | `apps/api` | `dev-only-change-in-production` | Development JWT signing key |
-| `NEXT_PUBLIC_API_URL` | `apps/web` | `http://localhost:4000/api/v1` | Optional API base URL (falls back to standalone preview outside localhost) |
+| `NEXT_PUBLIC_API_URL` | `apps/web` | `http://localhost:4000/api/v1` | Optional API base URL (falls back to Web Preview mode on Vercel) |
 
 ### 3. Run Locally
 ```bash
 # Optional in Step 1 (required from Step 2 onward):
 docker compose up -d postgres
 
-# Start both Next.js (:3000) and NestJS (:4000) in watch mode:
+# Start both Next.js and NestJS (:4000) in watch mode:
 npm run dev
 ```
 
-- **Web Portal:** `http://localhost:3000`
+- **Live Web Portal (Vercel):** [https://government-portal-demo-mx8z.vercel.app/](https://government-portal-demo-mx8z.vercel.app/)
 - **API Health Endpoint:** `http://localhost:4000/api/v1/health`
 
 ---
@@ -206,6 +209,7 @@ npm run build && npm run typecheck && npm run lint && npm test
 ## Deployment
 
 ### Frontend on Vercel (`apps/web`)
+- **Live Production URL:** [https://government-portal-demo-mx8z.vercel.app/](https://government-portal-demo-mx8z.vercel.app/)
 1. Import the repository in [Vercel](https://vercel.com/new) and set **Root Directory** to `apps/web`.
 2. [`apps/web/vercel.json`](apps/web/vercel.json) and [`apps/web/scripts/clean.mjs`](apps/web/scripts/clean.mjs) ensure `@gov-portal/shared` compiles before `next build` executes.
 3. *(Optional)* Set `NEXT_PUBLIC_API_URL` in Vercel Environment Variables once `apps/api` is hosted publicly. When unset, the frontend runs cleanly in **Web Preview** mode.
