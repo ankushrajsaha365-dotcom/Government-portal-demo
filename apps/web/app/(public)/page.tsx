@@ -7,7 +7,7 @@ import { CATEGORY_METADATA, HealthCheckResponseSchema } from '@gov-portal/shared
 import { useAccessibility } from '@/components/AccessibilityProvider';
 import { PortalIcon } from '@/components/PortalIcon';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+const CONFIGURED_API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const PORTAL_PILLARS = [
   {
@@ -38,12 +38,24 @@ const HELPLINES = [
 export default function LandingPage() {
   const router = useRouter();
   const { preferences } = useAccessibility();
-  const [apiStatus, setApiStatus] = useState<'checking' | 'online' | 'offline'>('checking');
+  const [apiStatus, setApiStatus] = useState<'checking' | 'online' | 'offline' | 'preview'>(
+    'checking',
+  );
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     let active = true;
-    fetch(`${API_URL}/health`)
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    const targetApiUrl = CONFIGURED_API_URL || (isLocalHost ? 'http://localhost:4000/api/v1' : '');
+
+    if (!targetApiUrl) {
+      setApiStatus('preview');
+      return;
+    }
+
+    fetch(`${targetApiUrl}/health`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('API error'))))
       .then((data) => {
         if (!active) return;
@@ -79,12 +91,20 @@ export default function LandingPage() {
               className={`w-2.5 h-2.5 rounded-full ${
                 apiStatus === 'online'
                   ? 'bg-emerald-500'
-                  : apiStatus === 'checking'
-                    ? 'bg-amber-500'
-                    : 'bg-rose-500'
+                  : apiStatus === 'preview'
+                    ? 'bg-sky-500'
+                    : apiStatus === 'checking'
+                      ? 'bg-amber-500'
+                      : 'bg-rose-500'
               }`}
             />
-            API Service: {apiStatus === 'online' ? 'Connected' : apiStatus === 'checking' ? 'Checking' : 'Offline'}
+            {apiStatus === 'online'
+              ? 'API Service: Connected'
+              : apiStatus === 'preview'
+                ? 'Portal Mode: Web Preview'
+                : apiStatus === 'checking'
+                  ? 'API Service: Checking'
+                  : 'API Service: Offline'}
           </span>
         </div>
 

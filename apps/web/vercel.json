@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "cd ../.. && npm --workspace=@gov-portal/shared run build && npm --workspace=@gov-portal/web run build"
+}
